@@ -5,5 +5,5 @@
 
 FROM ghcr.io/openclaw/gogcli:v0.48.3 AS gog
 
-FROM ghcr.io/sparfenyuk/mcp-proxy:v0.15.1
+FROM ghcr.io/sparfenyuk/mcp-proxy:v0.15.3
 COPY --from=gog /usr/local/bin/gog /usr/local/bin/gog
