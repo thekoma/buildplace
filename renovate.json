@@ -13,11 +13,11 @@
   },
   "customManagers": [
     {
-      "description": "Non-docker upstreams pinned as `# renovate:` comment + ARG VERSION in a Dockerfile (e.g. npm packages repackaged into an image).",
+      "description": "Non-docker upstreams pinned as `# renovate:` comment + ARG VERSION (or ARG <NAME>_VERSION, when an image pins several) in a Dockerfile (e.g. npm packages repackaged into an image).",
       "customType": "regex",
       "managerFilePatterns": ["/(^|/)images/[^/]+/Dockerfile$/"],
       "matchStrings": [
-        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\nARG VERSION=(?<currentValue>\\S+)"
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\nARG (?:[A-Z0-9_]+_)?VERSION=(?<currentValue>\\S+)"
       ]
     },
     {
@@ -41,6 +41,12 @@
       "matchDatasources": ["git-refs"],
       "matchUpdateTypes": ["digest"],
       "automerge": true
+    },
+    {
+      "description": "stablyai/orca tags desktop releases vX.Y.Z next to android-vX.Y.Z app releases; only the former carry the server tarball. It also ships several releases a day: take them once a day, so the image is not rebuilt for each.",
+      "matchDepNames": ["stablyai/orca"],
+      "extractVersion": "^v(?<version>\\d+\\.\\d+\\.\\d+)$",
+      "schedule": ["before 6am"]
     },
     {
       "description": "obico-ml-api-intel copies upstream's ml_api/Dockerfile.intel, whose onnxruntime-openvino wheel is pinned for python:3.12. The base moves when upstream moves it (the Dockerfile hash check fails the build), not on its own.",
