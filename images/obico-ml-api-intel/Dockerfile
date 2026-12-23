@@ -13,7 +13,7 @@
 # silently: copy the new steps here and update DOCKERFILE_SHA256.
 
 # renovate: datasource=git-refs depName=https://github.com/TheSpaghettiDetective/obico-server currentValue=release
-ARG COMMIT=933a685d5592e6f7b35de5b7e829fb9f356c58a2
+ARG COMMIT=3c9c9d331dce33638d64bd024de84fb7119f0a1d
 ARG DOCKERFILE_SHA256=111c708a9a6ee87223a88f09054c59cdaabaceb4038fd72bbf05277decc9d03d
 
 FROM python:3.12-slim AS src
