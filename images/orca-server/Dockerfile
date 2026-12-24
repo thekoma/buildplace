@@ -13,7 +13,7 @@ ARG ORCA_VERSION=1.4.319
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
 ARG CLAUDE_CODE_VERSION=2.1.358
 # renovate: datasource=npm depName=@openai/codex
-ARG CODEX_VERSION=0.179.0
+ARG CODEX_VERSION=0.180.0
 
 FROM node:26-trixie-slim
 ARG ORCA_VERSION
