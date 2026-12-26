@@ -9,7 +9,7 @@
 # https://github.com/stablyai/orca/blob/main/docs/site/content/docs/remote-servers.mdx
 
 # renovate: datasource=github-releases depName=stablyai/orca
-ARG ORCA_VERSION=1.4.322
+ARG ORCA_VERSION=1.4.323
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
 ARG CLAUDE_CODE_VERSION=2.1.358
 # renovate: datasource=npm depName=@openai/codex
